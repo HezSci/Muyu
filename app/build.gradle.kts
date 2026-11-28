@@ -2,7 +2,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id(
 android {
     namespace = "studio.muyu.sub"
     compileSdk = 35
-    defaultConfig { applicationId = "studio.muyu.sub"; minSdk = 26; targetSdk = 35; versionCode = 10; versionName = "0.7.2" }
+    defaultConfig { applicationId = "studio.muyu.sub"; minSdk = 26; targetSdk = 35; versionCode = 11; versionName = "0.7.3" }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 }

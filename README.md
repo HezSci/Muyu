@@ -1,10 +1,10 @@
-# 幕语 0.7.2 · 星见坂字幕部
+# 幕语 · 星见坂字幕部
 
-Android 原生字幕翻译工具，保留 `top.yukonga.miuix.kmp:miuix:0.5.1` 的主题、卡片、输入框与文字组件。翻译台、作品手帐和设置使用带滑动下划线的导航；切页不淡出内容，按钮仅在本地改变底色。
+幕语是面向动画字幕的 Android 翻译与校对工具（Android 8.0 及以上）。导入 SRT、WebVTT、ASS 或 SSA，用自己的 API 翻译对白，逐句对照原文校对，最后另存纯译文或双语字幕。作品手帐可以跨集沿用译名。
 
-主导航支持左右滑动，专注模式保持锁页。字幕区右侧的滚动条随阅读位置变化。双语文件按原文在上、译文在下导出；ASS/SSA 用 \N 换行。
+[下载安装包](https://github.com/HezSci/Muyu/releases/latest) · [50 条日语示例](examples/Hoshimizaka-50.ja.srt) · [MIT 许可证](LICENSE)
 
-导入后按时间轴连续显示对白，译文排在原文下方。点「专注」隐藏导航和操作栏；点「退出专注」或系统返回键回到原阅读位置。「文件与工具」可查看完整状态、换文件；翻译完成后可另存译文、双语字幕或手动识别术语。
+在翻译台左右滑动可切页；点「专注」可锁定台本，退出时保留阅读位置。双语字幕同一时间轴内原文在上、译文在下；ASS/SSA 使用播放器换行符 `\N`。
 
 ## 更新
 打开幕语时会检查 GitHub 的最新正式 Release（回前台半小时内不重复检查），也可到设置手动检查。弹窗显示版本、APK 大小和发布说明；可取消或七天内不提醒。后台通过 Android JobScheduler 约每 6 小时联网检查，不保证实时送达。Android 13 以上可在设置中允许通知，手动检查不受静默期限制。更新经浏览器下载，由用户确认安装。
@@ -32,5 +32,5 @@ BPE 是切分文本的算法，`cl100k_base` 和 `o200k_base` 是编码方案，
 - [Gemini count_tokens](https://ai.google.dev/gemini-api/docs/tokens)
 - [DeepSeek token usage](https://api-docs.deepseek.com/quick_start/token_usage)
 
-## 构建
-用 Android Studio 打开含 `settings.gradle.kts` 的目录，使用 JDK 17 和 Android SDK 35。命令：`sh gradlew --max-workers=1 :app:testDebugUnitTest :app:assembleDebug`。APK 输出 `app/build/outputs/apk/debug/app-debug.apk`。也提供手动触发的 GitHub Actions 配置；仓库根目录应为本工程目录。自行构建的 debug APK 与旧包不一定同签名，不能保证覆盖安装，不建议为此卸载有数据的旧版。
+## 构建与升级
+使用 JDK 17、Android SDK 35，在仓库根目录运行 `sh gradlew --max-workers=1 :app:testReleaseUnitTest :app:assembleRelease`。默认输出未签名的 release APK；签名、校验和发布流程见 [发布清单](PUBLISH.md)。自行构建的 APK 不保证能覆盖官方版本。若系统提示签名冲突，不要卸载含有续译记录的旧版。

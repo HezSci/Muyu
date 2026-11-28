@@ -24,7 +24,15 @@ class Desk(private val app:Application):AndroidViewModel(app) {
     var keyReady by mutableStateOf(false); private set
     var keyWarning by mutableStateOf(""); private set
     init {viewModelScope.launch {try{val value=withContext(Dispatchers.IO){vault.read()};options=options.copy(key=value)}catch(e:Exception){keyWarning="本机密钥无法读取，请重新填写后保存。"}finally{keyReady=true}}}
-    suspend fun save(o:Options) {check(keyReady);o.validate();if(o.key!=options.key || keyWarning.isNotEmpty()){withContext(Dispatchers.IO){vault.write(o.key)};keyWarning=""};val changed=o.language!=options.language;options=o;pref.edit().putString("base",o.base).putString("model",o.model).putString("lang",o.language).putString("prompt",o.prompt).putString("note",o.note).putString("batch",o.batch).putString("historyTokens",o.budget).putString("encoding",o.encoding).putBoolean("collect",o.collect).putString("effort",o.effort).apply();if(changed){val src=input;doc=null;result.clear();if(src!=null)open(src)}}
+    suspend fun save(o:Options) {
+        check(keyReady){"正在读取本机设置"};check(!busy){"请先暂停翻译或等待当前任务完成"};o.validate()
+        val changed=o.language!=options.language
+        busy=true
+        try {
+            if(o.key!=options.key || keyWarning.isNotEmpty()){withContext(Dispatchers.IO){vault.write(o.key)};keyWarning=""};options=o;pref.edit().putString("base",o.base).putString("model",o.model).putString("lang",o.language).putString("prompt",o.prompt).putString("note",o.note).putString("batch",o.batch).putString("historyTokens",o.budget).putString("encoding",o.encoding).putBoolean("collect",o.collect).putString("effort",o.effort).apply()
+        } finally { busy=false }
+        if(changed){val src=input;doc=null;result.clear();if(src!=null)open(src)}
+    }
     var doc by mutableStateOf<Subtitles?>(null); private set
     var name by mutableStateOf(""); private set
     var result=mutableStateMapOf<Int,String>(); private set

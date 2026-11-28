@@ -113,7 +113,7 @@ class MainActivity:ComponentActivity(){
         item(key="updates"){UpdatePanel()}
         item(key="storage"){CachePanel(vm)}
         if(error.isNotEmpty())item{Text(error,color=MiuixTheme.colorScheme.primary)}
-        item(key="save"){Action(if(saving)"保存中…" else "保存设置",!saving,true){setSaving(true);scope.launch{try{vm.save(o);back()}catch(e:Exception){error=e.message?:"保存失败"}finally{setSaving(false)}}}}
+        item(key="save"){Action(if(saving)"保存中…" else if(vm.busy)"任务进行中" else "保存设置",!saving&&!vm.busy&&vm.keyReady,true){setSaving(true);scope.launch{try{vm.save(o);back()}catch(e:Exception){error=e.message?:"保存失败"}finally{setSaving(false)}}}}
     }
 }
 @Composable private fun Connection(o:Options,active:Boolean,update:(Options)->Unit){
