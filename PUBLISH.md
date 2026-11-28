@@ -5,9 +5,9 @@
 ## 第一次上传：不用插件
 
 1. 在 [GitHub 新建仓库](https://github.com/new)，例如 `Muyu`。可以先设为 Private，确认准备好再公开。公开之前，请核对第三方组件与分词表的许可及声明；如果要授权他人使用你自己的代码，再选择合适的许可证。
-2. 解压下载的 `Muyu-0.7.0-source.zip`。仓库根目录应直接看到 `settings.gradle.kts`、`gradlew`、`app/`、`gradle/`、`.gitignore` 和 `.github/`，**不要把整个 ZIP 当源码上传，也不要多套一层 Muyu 目录**。
+2. 解压下载的 `Muyu-0.7.1-source.zip`。仓库根目录应直接看到 `settings.gradle.kts`、`gradlew`、`app/`、`gradle/`、`.gitignore` 和 `.github/`，**不要把整个 ZIP 当源码上传，也不要多套一层 Muyu 目录**。
 3. 在仓库里点 **Add file → Upload files**（空仓库点 **uploading an existing file**），拖入工程内容后提交。要包含隐藏的 `.github/workflows/android.yml`；手机浏览器不支持上传整个目录时，可以用下面的 Git 方案，不必把文件都传到同一层。
-4. 在仓库 **Releases → Draft a new release**，新建标签 `v0.7.0`，目标选刚提交的分支，附上新版 APK，填写版本说明，再点 **Publish release**。
+4. 在仓库 **Releases → Draft a new release**，新建标签 `v0.7.1`，目标选刚提交的分支，附上新版 APK，填写版本说明，再点 **Publish release**。
 
 ## 用 Operit 终端维护（需要 Git 和账号授权）
 
@@ -19,7 +19,7 @@ git status --short --untracked-files=all
 # 确认只有工程源码、资源、示例、文档、工作流及 Gradle wrapper 后：
 git add .
 git diff --cached --stat
-git commit -m "Publish Muyu 0.7.0 source"
+git commit -m "Publish Muyu 0.7.1 source"
 git remote add origin https://github.com/你的用户名/Muyu.git
 git push -u origin main
 ```

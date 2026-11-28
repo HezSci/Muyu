@@ -31,8 +31,11 @@ import top.yukonga.miuix.kmp.basic.*
 import top.yukonga.miuix.kmp.theme.*
 
 class MainActivity:ComponentActivity(){
+    private val updates by lazy { ViewModelProvider(this)[UpdateModel::class.java] }
+    override fun onResume(){super.onResume();val tapped=intent.action==UpdateJobs.action;if(tapped)intent.action=null;updates.check(tapped)}
+    override fun onNewIntent(value:android.content.Intent){super.onNewIntent(value);setIntent(value);if(value.action==UpdateJobs.action){value.action=null;updates.check(true)}}
     override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);enableEdgeToEdge();val vm=ViewModelProvider(this)[Desk::class.java];setContent {
-        MiuixTheme(colors=if(isSystemInDarkTheme()) darkColorScheme(primary=Color(0xFFC7A8FA)) else lightColorScheme(primary=Color(0xFF7853A4),background=Color(0xFFF6F2FA))) { Workspace(vm) }
+        MiuixTheme(colors=if(isSystemInDarkTheme()) darkColorScheme(primary=Color(0xFFC7A8FA)) else lightColorScheme(primary=Color(0xFF7853A4),background=Color(0xFFF6F2FA))) { CompositionLocalProvider(LocalUpdates provides updates){Workspace(vm);UpdatePrompt(updates)} }
     }}
 }
 // Shared Miuix controls live in StudioControls.kt.
@@ -107,6 +110,7 @@ class MainActivity:ComponentActivity(){
         item(key="budget"){Panel {Cap("03   /   分批与上下文");Field("每次发送条数 · 1–100",o.batch,number=true){update(o.copy(batch=it))};Field("历史上下文预算 · token",o.budget,number=true){update(o.copy(budget=it))};Hint("0 关闭；最多 32768 token。只限参考区，不含固定提示词、作品术语和本批正文。第三方模型按所选词表估算。")
             Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(4.dp)){listOf("auto","cl100k_base","o200k_base").forEach{v->Action(if(v=="auto")"自动估算" else v,primary=o.encoding==v){update(o.copy(encoding=v))}}};Hint("这是本地计算历史 token 的词表，不是模型白名单。兼容接口可能采用不同分词规则，缓存命中以服务端报告为准。")}}
 
+        item(key="updates"){UpdatePanel()}
         item(key="storage"){CachePanel(vm)}
         if(error.isNotEmpty())item{Text(error,color=MiuixTheme.colorScheme.primary)}
         item(key="save"){Action(if(saving)"保存中…" else "保存设置",!saving,true){setSaving(true);scope.launch{try{vm.save(o);back()}catch(e:Exception){error=e.message?:"保存失败"}finally{setSaving(false)}}}}
