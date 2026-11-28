@@ -1,0 +1,17 @@
+# Machine-local settings and credentials
+local.properties
+*.jks
+*.keystore
+*.p12
+key.properties
+.env
+.env.*
+# Generated directories and artifacts
+.gradle/
+.kotlin/
+.idea/
+**/build/
+*.apk
+*.aab
+*.iml
+.DS_Store
